@@ -57,7 +57,7 @@
 
 /* Header-only navigation refinement */
 .header{
- position:sticky;top:0;left:auto;right:auto;width:100%;height:88px;
+ position:sticky;top:0;left:auto;right:auto;width:100%;height:88px;margin-bottom:-88px;
  z-index:100;margin:0;padding:0 clamp(22px,4.2vw,68px);
  border:0;border-bottom:1px solid transparent;border-radius:0;
  background:rgba(35,31,30,.96);backdrop-filter:blur(8px);
@@ -66,7 +66,7 @@
   border-color .4s ease,box-shadow .4s ease,backdrop-filter .4s ease;
 }
 .header.is-scrolled{
- height:70px;padding-left:clamp(22px,4.2vw,68px);padding-right:clamp(22px,4.2vw,68px);
+ height:88px;padding-left:clamp(22px,4.2vw,68px);padding-right:clamp(22px,4.2vw,68px);
  background:rgba(28,23,21,.78);backdrop-filter:blur(14px);
  -webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,169,126,.2);
  box-shadow:0 8px 26px rgba(0,0,0,.12);
@@ -119,8 +119,8 @@
 .menu[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
 .menu[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 @media(max-width:800px){
- .header{height:70px;grid-template-columns:1fr auto auto;gap:14px;padding:0 5vw}
- .header.is-scrolled{height:62px;padding:0 5vw}
+ .header{height:70px;margin-bottom:-70px;grid-template-columns:1fr auto auto;gap:14px;padding:0 5vw}
+ .header.is-scrolled{height:70px;padding:0 5vw}
  .seal{width:50px;height:50px;justify-self:start}
  .header.is-scrolled .seal{width:46px;height:46px}
  .nav-left{display:none;position:absolute;top:100%;left:0;right:0;padding:17px 6vw 22px;
