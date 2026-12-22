@@ -50,3 +50,6 @@
  .footer-brand{font-size:clamp(3.6rem,16vw,6rem)}
 }
 @media(prefers-reduced-motion:reduce){.photo-frame,.card-art img{transition:none}}
+
+.photo-frame{transform:perspective(1200px) rotateX(var(--scroll-tilt,0deg)) rotateX(var(--mouse-y,0deg)) rotateY(var(--mouse-x,0deg));}
+@media(prefers-reduced-motion:reduce){.photo-frame{transform:none}}
