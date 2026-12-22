@@ -22,9 +22,6 @@ function selectStyle(key){
 document.querySelectorAll("[data-style]").forEach(button=>button.addEventListener("click",()=>selectStyle(button.dataset.style)));
 selectStyle("tailored");
 
-const menu=document.querySelector(".menu"),nav=document.querySelector(".nav-left");
-menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
-nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.classList.remove("open")));
 
 const spaces=[
  {label:"01 / HOMES",copy:"Soft layers and warm textures for a welcoming home.",treatment:"Curtains",image:"./tailored.jpg",alt:"Tailored curtains for a home"},
