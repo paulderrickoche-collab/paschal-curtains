@@ -97,3 +97,38 @@ form?.addEventListener("submit",event=>{
  window.open("https://wa.me/2349165160865?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
 });
 document.querySelector("#year").textContent=new Date().getFullYear();
+
+
+// Header scroll state and section-aware navigation highlight.
+const siteHeader=document.querySelector(".header");
+const headerLinks=[...document.querySelectorAll(".nav-left a[href^='#']")].filter(link=>!link.classList.contains("mobile-contact"));
+const navSections=headerLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+const syncHeaderScroll=()=>siteHeader?.classList.toggle("is-scrolled",window.scrollY>12);
+syncHeaderScroll();
+window.addEventListener("scroll",syncHeaderScroll,{passive:true});
+if("IntersectionObserver" in window){
+ const sectionObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(entry=>entry.isIntersecting)
+   .sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(!visible)return;
+  headerLinks.forEach(link=>{
+   const active=link.getAttribute("href")==="#"+visible.target.id;
+   link.classList.toggle("is-active",active);
+   if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+  });
+ },{rootMargin:"-22% 0px -58% 0px",threshold:[0,.15,.35,.6]});
+ navSections.forEach(section=>sectionObserver.observe(section));
+}
+const navToggle=document.querySelector(".menu");
+const primaryNav=document.querySelector("#primary-navigation");
+navToggle?.addEventListener("click",()=>{
+ const expanded=navToggle.getAttribute("aria-expanded")==="true";
+ navToggle.setAttribute("aria-expanded",String(!expanded));
+ navToggle.setAttribute("aria-label",expanded?"Open navigation menu":"Close navigation menu");
+ primaryNav?.classList.toggle("open",!expanded);
+});
+primaryNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+ primaryNav.classList.remove("open");
+ navToggle?.setAttribute("aria-expanded","false");
+ navToggle?.setAttribute("aria-label","Open navigation menu");
+}));
